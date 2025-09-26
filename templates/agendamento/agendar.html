@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Agendar</title>
+	<link rel="stylesheet" href="">
+</head>
+<body>
+	<h1>Agendar na barbearia {{ barbearia.nomeBarbearia }}</h1>
+	<h2>Barbeiro: {{ barbearia.nomeBarbeiro }}</h2>
+	<form method="post">
+		{% csrf_token %}
+		<label>Digite o seu nome: </label>
+		<input type="text" name="nomeCliente" placeholder="Digite o nome do cliente" required>
+		<br>
+		<label>Escolha do dia</label>
+		<input type="date" id="data" name="data" required> <br>
+		<label>Escolha o horário</label>
+		<select name="horario" required>
+		  <option value="" selected disabled>Selecione um horário...</option>
+		  <option value="" disabled>--- MANHÃ ---</option>
+		  <option value="09:00">09:00</option>
+		  <option value="09:30">09:30</option>
+		  <option value="10:00">10:00</option>
+		  <option value="10:30">10:30</option>
+		  <option value="11:00">11:00</option>
+		  <option value="11:30">11:30</option>
+		  <option value="" disabled>--- TARDE ---</option>
+		  <option value="12:00">12:00</option>
+		  <option value="12:30">12:30</option>
+		  <option value="13:00">13:00</option>
+		  <option value="13:30">13:30</option>
+		  <option value="14:00">14:00</option>
+		  <option value="14:30">14:30</option>
+		  <option value="15:00">15:00</option>
+		  <option value="15:30">15:30</option>
+		  <option value="16:00">16:00</option>
+		  <option value="16:30">16:30</option>
+		  <option value="17:00">17:00</option>
+		  <option value="17:30">17:30</option>
+		</select>
+		<br>
+		<label>Escolha o corte</label>
+		<select name="corte" required>
+			<option value="" selected disabled>Clique aqui e escolha um corte...</option>
+			<option value="social">Corte Social - R$ 35,00</option>
+			<option value="degrade">Degradê (Fade) - R$ 40,00</option>
+			<option value="militar">Corte Militar - R$ 30,00</option>
+			<option value="moicano">Moicano - R$ 45,00</option>
+			<option value="undercut">Undercut - R$ 50,00</option>
+			<option value="americano">Americano - R$ 35,00</option>
+			<option value="surfista">Surfista - R$ 40,00</option>
+			<option value="buzzcut">Buzz Cut (Máquina baixa) - R$ 25,00</option>
+			<option value="pompadour">Pompadour - R$ 55,00</option>
+			<option value="raspado">Raspado na Máquina - R$ 20,00</option>
+			<option value="corte_infantil">Corte Infantil - R$ 30,00</option>
+			<option value="barba">Aparar/Modelar Barba - R$ 25,00</option>
+			<option value="sobrancelha">Design de Sobrancelha - R$ 15,00</option>
+		</select> <br>
+		<button type="submit">Confirmar agendamento</button>
+	</form>
+	{% if error %}
+		<p>{{ error }}</p>
+	{% endif %}
+</body>
+
+<script>
+  const hoje = new Date();
+  const ano = hoje.getFullYear();
+  const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+  const dia = String(hoje.getDate()).padStart(2, '0');
+  
+  const dataHoje = `${ano}-${mes}-${dia}`;
+
+  document.getElementById("data").setAttribute("min", dataHoje);
+</script>
+</html>

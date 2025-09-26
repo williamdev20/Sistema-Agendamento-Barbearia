@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Cadastrar como Cliente</title>
+	<link rel="stylesheet" href="">
+</head>
+<body>
+	<h1>Cadastro Cliente</h1>
+	<form action="{% url 'register_cliente' %}" method="post">
+		{% csrf_token %}
+		<label>Nome</label>
+		<input type="text" name="nomeCliente" placeholder="Digite seu nome" required>
+		<label>Email</label>
+		<input type="email" name="emailCliente" placeholder="Digite seu email" required>
+		<label>Senha</label>
+		<input type="password" name="senhaCliente" placeholder="Digite sua senha" required>
+		<button type="submit">Cadastrar</button>
+		{% if error %}
+			<p>{{ error }}</p>
+		{% endif %}
+	</form>
+</body>
+</html>

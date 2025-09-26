@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Agendados</title>
+</head>
+<body>
+	<h1>Cortes agendados para {{ barbeiro.nomeBarbeiro }}</h1>
+	{% for agendamento in agendamentos %}
+		<p>Nome do cliente: {{ agendamento.nomeCliente }}</p>
+		<p>Corte: {{ agendamento.corte }}</p>
+		<p>Data: {{ agendamento.data|date:"d/m/Y" }}</p>
+		<p>Horário: {{ agendamento.horario|time:"H:i" }}</p>
+		<hr>
+	{% empty %}
+		<p>Nenhum agendamento por enquanto...</p>
+	{% endfor %}
+</body>
+</html>
